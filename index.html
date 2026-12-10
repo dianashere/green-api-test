@@ -172,7 +172,12 @@
       try { data = JSON.parse(text); } catch { data = text; }
       show(data, !res.ok);
     } catch (err) {
-      show(`Сетевая ошибка: ${err.message}`, true);
+      show(
+        "Не удалось получить ответ от сервера.\n" +
+        "Возможные причины: неверный idInstance или нет подключения к интернету.\n\n" +
+        `Техническая информация: ${err.message}`,
+        true
+      );
     } finally {
       btn.disabled = false;
     }

@@ -159,6 +159,15 @@
         body: body ? JSON.stringify(body) : undefined,
       });
       const text = await res.text();
+
+      // Пустой ответ (например, при неверном токене сервер вернёт 401 без тела)
+      if (!text.trim()) {
+        return show(
+          `Пустой ответ от сервера (код ${res.status}). Проверьте idInstance и ApiTokenInstance.`,
+          true
+        );
+      }
+
       let data;
       try { data = JSON.parse(text); } catch { data = text; }
       show(data, !res.ok);
